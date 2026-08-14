@@ -1,7 +1,7 @@
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from app.exceptions import NotFoundError
+from app.exceptions import ConflictError, NotFoundError
 from app.models.contact import Contact
 from app.models.contact_group import ContactGroup
 from app.schemas.contact import ContactCreate, ContactUpdate
@@ -28,6 +28,39 @@ class ContactRepository:
         group = self.db.get(ContactGroup, data.group_id)
         if not group:
             raise NotFoundError("ContactGroup", data.group_id)
+
+        normalized_phone = data.phone_number.strip()
+        normalized_name = data.name.strip()
+
+        existing_contact = (
+            self.db.query(Contact)
+            .filter(
+                Contact.group_id == data.group_id,
+                func.lower(Contact.phone_number) == normalized_phone.lower(),
+            )
+            .first()
+        )
+
+        if existing_contact:
+            raise ConflictError(
+                f"Contact with phone number '{normalized_phone}' already exists in this group"
+            )
+
+        if data.email:
+            normalized_email = data.email.strip().lower()
+            duplicate_by_email = (
+                self.db.query(Contact)
+                .filter(
+                    Contact.group_id == data.group_id,
+                    func.lower(Contact.name) == normalized_name.lower(),
+                    func.lower(Contact.email) == normalized_email,
+                )
+                .first()
+            )
+            if duplicate_by_email:
+                raise ConflictError(
+                    f"Contact '{normalized_name}' already exists in this group"
+                )
 
         contact = Contact(
             name=data.name,

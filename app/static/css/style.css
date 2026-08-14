@@ -1,0 +1,152 @@
+:root{
+  --bg:#f7f7fb;
+  --card:#fff;
+  --accent:#2563eb;
+  --muted:#6b7280;
+}
+*{
+    box-sizing:border-box
+}
+
+
+body{
+    min-height:100vh;
+    margin:0;
+    padding:24px;
+    font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    color:#0f172a;
+     background-image:url('/static/images/new.jfif'); 
+    
+    background-position:top;
+    /* background-size:cover;
+    background-repeat:no-repeat;
+    background-attachment:fixed; */
+}
+header{
+    margin-bottom:16px
+}
+h1{
+    margin:0;
+    color:#fff;
+    text-shadow:0 2px 8px rgba(15,23,42,0.5);
+    text-align:center;
+    padding: 0;
+
+}
+main{
+    display:flex;
+    gap:24px;
+    min-height:calc(100vh - 100px)
+}
+
+section{
+    background:rgba(255,255,255,0.9);
+    padding:16px;
+    border-radius:20px;
+    box-shadow:0 8px 24px rgba(2,6,23,0.12);
+    width:80%;
+    backdrop-filter:blur(2px)
+}
+form{
+    display:flex;gap:8px;margin-top:12px;flex-wrap:wrap
+}
+.contact-form-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:16px;
+    margin-bottom:8px
+}
+.contact-form-header h3{
+    margin:0;
+    color:#0f172a
+}
+.secondary-btn{
+    background:#e2e8f0;
+    color:#0f172a;
+    border:none;
+    padding:8px 12px;
+    border-radius:6px;
+    cursor:pointer
+}
+#cancel-edit[hidden]{
+    display:none
+}
+.input-with-icon{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    border:5px solid #e6e9ef;
+    border-radius:8px;
+    background:rgba(255,255,255,0.9);
+    padding:0 10px;
+    min-height:42px;
+    flex:1;
+    min-width:160px
+}
+.field-icon{
+    font-size:1rem;
+    opacity:0.8
+}
+input,select{
+    border:none;
+    outline:none;
+    background:transparent;
+    padding:10px 0;
+    flex:1;
+    font:inherit;
+    color:#0f172a
+}
+select{
+    appearance:none;
+    cursor:pointer
+}
+button{
+    background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:6px;cursor:pointer
+
+}
+ul{
+    list-style:none;padding:0;margin:8px 0
+}
+li{
+    padding:8px;border-bottom:1px solid #eef2ff;display:flex;justify-content:space-between;align-items:center
+}
+.muted{
+    color:var(--muted);font-size:0.9em
+}
+.small{
+    font-size:0.85em;color:var(--muted)
+}
+.actions{
+    display:flex;
+    align-items:center;
+    gap:8px
+}
+.actions button{
+    margin-left:0;
+    background:#ef4444
+}
+.actions .edit-btn{
+    background:#2563eb
+}
+
+#groups{
+        background-image:url('/static/images/family.png'); 
+} 
+
+#contacts{
+    background-image:url('/static/images/grad1.jpg');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed; 
+}
+
+
+#group-list{
+    color:#143584;
+    font-weight:bold;
+    text-decoration:none;
+
+}

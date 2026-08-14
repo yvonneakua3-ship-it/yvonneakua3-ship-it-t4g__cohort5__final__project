@@ -28,14 +28,14 @@ class ContactGroupWithContactsResponse(ContactGroupResponse):
 
 class ContactCreate(BaseModel):
     name: str = Field(..., min_length=1, max_length=100)
-    phone_number: str = Field(..., min_length=1, max_length=20)
+    phone_number: str = Field(..., min_length=1, max_length=10)
     email: str | None = Field(None, max_length=255)
     group_id: int
 
 
 class ContactUpdate(BaseModel):
     name: str | None = Field(None, min_length=1, max_length=100)
-    phone_number: str | None = Field(None, min_length=1, max_length=20)
+    phone_number: str | None = Field(None, min_length=1, max_length=10)
     email: str | None = Field(None, max_length=255)
     group_id: int | None = None
 

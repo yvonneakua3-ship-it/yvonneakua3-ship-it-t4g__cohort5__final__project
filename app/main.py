@@ -1,6 +1,8 @@
 from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 
 from app.database import Base, engine
 from app.exceptions import ConflictError, NotFoundError
@@ -12,6 +14,10 @@ app = FastAPI(
     description="A REST API for managing contacts and groups, backed by MySQL.",
     version="1.0.0",
 )
+
+# Serve frontend static files and templates
+templates = Jinja2Templates(directory="app/templates")
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
 
 @app.on_event("startup")
@@ -50,3 +56,9 @@ def validation_handler(_request: Request, exc: RequestValidationError):
 
 app.include_router(contacts.router)
 app.include_router(groups.router)
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def index(request: Request):
+    return templates.TemplateResponse(request=request, name="index.html")
+    #return templates.TemplateResponse("index.html", {"request": request})
